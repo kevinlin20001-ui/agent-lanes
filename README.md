@@ -1,5 +1,7 @@
 # agent-lanes
 
+[![tests](https://github.com/kevinlin20001-ui/agent-lanes/actions/workflows/tests.yml/badge.svg)](https://github.com/kevinlin20001-ui/agent-lanes/actions/workflows/tests.yml)
+
 **Parallel coding agents are easy to start and hard to merge.**
 
 agent-lanes gives every agent its own git worktree, then enforces the part most tools skip: a fresh base, verification scoped to what actually changed, and evidence that still matches the commit you are about to merge.
@@ -34,6 +36,14 @@ acquire ──▶ work ──▶ verify ──▶ merge-guard ──▶ merge
 ## Quickstart
 
 Requirements: git 2.5+, PowerShell 5.1+ (Windows) or PowerShell 7+ (macOS/Linux).
+
+Want to see the whole loop first? It builds a throwaway repo with two lanes and runs acquire -> verify -> merge guard -> release:
+
+```powershell
+./examples/quickstart.ps1
+```
+
+Or wire it into your own repository:
 
 1. Create one worktree per lane:
 
@@ -144,9 +154,19 @@ As of December 2026. This table is about merging agent work, not about running o
 
 If you want a UI to watch agents, use one of the tools above. This one is the gate in front of `git merge`.
 
+## Tests
+
+`tests/run-tests.ps1` builds a temporary repository, a bare origin and two worktrees, then runs 11 end-to-end cases: lock acquire/heartbeat/release, live and stale locks, the freshness gate, tier selection, failing commands, evidence invalidation, and the merge guard. No Pester, no network, no external services.
+
+```powershell
+./tests/run-tests.ps1        # add -Keep to inspect the temp workspace
+```
+
+CI runs the same suite on Windows PowerShell 5.1, PowerShell 7 on Windows, and PowerShell 7 on Linux.
+
 ## Limitations
 
-- PowerShell only for now. Windows PowerShell 5.1 is tested; PowerShell 7 should work on macOS and Linux but is not covered by the test suite yet.
+- PowerShell only for now. The core is portable PowerShell 7; the shell invocation uses `cmd /c` on Windows and `/bin/sh -c` elsewhere.
 - No UI, no model routing, no sandboxing. Those are different problems.
 - Locks are advisory: they stop cooperating agents, not a rogue process.
 - Verification commands come from your own `tiers.json`; review that file like code.
@@ -154,3 +174,5 @@ If you want a UI to watch agents, use one of the tools above. This one is the ga
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+中文说明：[README.zh-CN.md](README.zh-CN.md)

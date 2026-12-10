@@ -86,6 +86,11 @@ function Test-ProcessAlive {
     return (Test-Path -LiteralPath "/proc/$Id")
 }
 
+function Get-LocalHostName {
+    if ($env:COMPUTERNAME) { return $env:COMPUTERNAME }
+    try { return [System.Net.Dns]::GetHostName() } catch { return "unknown" }
+}
+
 function Get-LaneLockFile {
     param($Config, [string]$LaneName)
     return (Join-Path $Config.LockRoot ("{0}.lock.json" -f $LaneName))
@@ -137,7 +142,7 @@ function Test-LockLive {
     $age = ((Get-Date).ToUniversalTime() - $heartbeat).TotalMinutes
     if ($age -gt $TtlMinutes) { return $false }
 
-    if ($Lock.host -eq $env:COMPUTERNAME -or -not $Lock.host) {
+    if ($Lock.host -eq (Get-LocalHostName) -or -not $Lock.host) {
         return (Test-ProcessAlive -Id ([int]$Lock.pid))
     }
     return $true

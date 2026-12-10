@@ -1,0 +1,31 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  windows-powershell-51:
+    name: windows / powershell 5.1
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run tests
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File tests/run-tests.ps1
+
+  windows-pwsh:
+    name: windows / pwsh 7
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run tests
+        run: pwsh -NoProfile -File tests/run-tests.ps1
+
+  linux-pwsh:
+    name: linux / pwsh 7
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run tests
+        run: pwsh -NoProfile -File tests/run-tests.ps1

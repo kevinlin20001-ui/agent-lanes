@@ -46,8 +46,7 @@ function Fail([string]$Message) {
 }
 
 function Get-HostName {
-    if ($env:COMPUTERNAME) { return $env:COMPUTERNAME }
-    try { return [System.Net.Dns]::GetHostName() } catch { return "unknown" }
+    return (Get-LocalHostName)
 }
 
 function Get-CurrentBranch([string]$Path) {
