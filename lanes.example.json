@@ -1,0 +1,20 @@
+{
+  "base": "origin/main",
+  "lockRoot": "../.agent-lanes/locks",
+  "evidenceDir": "../.agent-lanes/evidence",
+  "lockTtlMinutes": 30,
+  "lanes": [
+    {
+      "name": "agent-1",
+      "path": "../myrepo-agent-1",
+      "branch": "lane/agent-1",
+      "port": 3101
+    },
+    {
+      "name": "agent-2",
+      "path": "../myrepo-agent-2",
+      "branch": "lane/agent-2",
+      "port": 3102
+    }
+  ]
+}

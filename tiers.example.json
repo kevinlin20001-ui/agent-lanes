@@ -1,0 +1,38 @@
+{
+  "tiers": [
+    {
+      "tier": 1,
+      "name": "docs",
+      "patterns": [
+        "**/*.md",
+        "docs/**",
+        ".github/**"
+      ],
+      "commands": [
+        "echo \"tier 1: docs-only change, run your fast checks here\""
+      ]
+    },
+    {
+      "tier": 2,
+      "name": "domain",
+      "patterns": [
+        "src/**",
+        "app/**",
+        "tests/**"
+      ],
+      "commands": [
+        "echo \"tier 2: domain change, run the affected test directory here\""
+      ]
+    },
+    {
+      "tier": 3,
+      "name": "full",
+      "patterns": [
+        "**"
+      ],
+      "commands": [
+        "echo \"tier 3: shared or bootstrapping change, run the full suite here\""
+      ]
+    }
+  ]
+}

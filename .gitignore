@@ -1,0 +1,15 @@
+# runtime state
+.agent-lanes/
+*.lock.json
+evidence/
+.tmp/
+
+# local config (copy from *.example.json)
+lanes.json
+tiers.json
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
